@@ -1,0 +1,250 @@
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   transition: all ease-in-out  500ms;
+}
+body {
+    font-family: sans-serif;
+    letter-spacing: 1px;
+    line-height: 21px;
+    padding: 10px;
+}
+#wrapper {
+    display: flex;
+    column-gap: 10px;
+    /* margin: 0 auto;
+    width: 500px;
+    height: 300px;
+    background-color: black; */
+}
+#left { 
+    text-align: center;
+    padding: 20px 5px;
+    width: 25%;
+    min-height: 300px;
+    background-color: #bd6b2e;
+}
+#left h1 {
+    color: white;
+    font-size: 22px;
+    text-transform: uppercase;
+}
+#left nav { 
+    margin-top: 20px;
+}
+#left nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+#left nav ul li {
+    list-style-type: none;
+    color: white;
+}
+#left nav ul li a { 
+    position: relative;
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+#left nav ul li a::before { 
+    transition: all ease-in-out  500ms;
+    position: absolute;
+    border-bottom: 2px solid white;
+    display: block;
+    content: "";
+    width: 0%;
+    left: 0;
+    top: 20px;
+}
+#left nav ul li:hover a::before { 
+    width: 100%;
+}
+#left .box, #hamburgerMenu #allLinks #boxes .box{ 
+    background-color: #ffdaa9;
+    padding: 5px;
+    margin-top: 20px;
+}
+#left .box h2, #hamburgerMenu #allLinks #boxes .box h2 { 
+    color: yellow;
+    background-color: #935121;
+    font-size: 17px;
+    padding: 8px 10px;
+}
+#left .box ul, #hamburgerMenu #allLinks #boxes .box ul{
+    background-color: rgb(246, 162, 98);
+    padding: 5px;
+    margin-top: 5px;
+}
+#left .box ul li, #hamburgerMenu #allLinks #boxes .box ul li {
+    list-style-type: none;
+    margin-bottom: 5px;
+}
+#left .box ul li:last-child, #hamburgerMenu #allLinks #boxes .box ul li:last-child {
+    margin-bottom: 0;
+}
+#left .box ul li a, #hamburgerMenu #allLinks #boxes .box ul li a {
+    background-color: #ffb74e;
+    text-decoration: none;
+    color: brown;
+    font-size: 15px;
+    display: block;
+    padding: 8px;
+    text-align: left;
+}
+#left .box ul li a:hover, #hamburgerMenu #allLinks #boxes .box ul li a:hover { 
+    background-color: yellow;
+    padding-left: 30px;
+}
+#right { 
+    width: 75%;
+    min-height: 300px;
+    background-color: white;
+    
+}
+#rightTop { 
+    height: 70px;
+    background-image: linear-gradient(to top, #df7932, #9c4d17);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    
+}
+#rightTop h2{
+    color: white;
+    font-size: 22px;
+}
+#toolbar {
+    height: 60px;
+    border: 1px solid #e0e0e0;
+}
+#pagination {
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    text-align: center;
+    color: #3d3d3d;
+}
+#productsListing{
+    border-top: 2px solid #e0e0e0;
+}
+#productsListing .productRow:first-child{
+    background-color: #cacaca;
+    color: brown;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 12px 8px;
+}
+#productsListing .productRow {
+    padding: 8px;
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+#productsListing .productRow .id { width: 10%; }
+#productsListing .productRow .productName { width: 20%; }
+#productsListing .productRow .price { width: 15%; }
+#productsListing .productRow .model { width: 15%; }
+#productsListing .productRow .description { width: 40%; }
+/* Hamburger Menu */
+#hamburgerMenu { 
+    position: absolute;
+    left: 0;
+    top: 18px;
+    display: none;
+    width: 100%;
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu {
+    display: none;
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu + label {
+    cursor: pointer;
+    width: 40px;
+    height: 35px;
+    display: block;
+    border: 1px solid black;
+    position: relative;
+    z-index: 101;
+    left: 20px;
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu + label #line1,  
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu + label #line2, 
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu + label #line3 {
+    height: 2px;
+    background-color: black;
+    border-radius: 5px;
+    width: 80%;
+    position: absolute;
+    left: 10%;
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu + label #line1 {
+    top: 8px;
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu + label #line2 {
+    top: 17px;
+    height: 1px;
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu + label #line3 {
+    top: 25px;
+}
+
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu:checked + label #line1 {
+    top: 17px;
+    transform: rotate(315deg);
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu:checked + label #line2 {
+    opacity: 0;
+    transform: rotate(315deg);
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu:checked + label #line3 {
+    top: 17px;
+    transform: rotate(-315deg);
+}
+
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu ~ #allLinks {
+    height: 0; 
+    overflow: hidden;
+    width: 100%;
+    position: absolute;
+    z-index: 100;
+    left: 0;
+    top: -16px;
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu:checked ~ #allLinks {
+    height: 350px;
+    overflow: scroll;
+    
+}
+#hamburgerMenu input[type=checkbox]#chkHamburgerMenu ~ #allLinks #boxes {
+    display: flex;
+    padding-left: 80px;
+    column-gap: 10px;
+    background-color: #dbdbdb;
+    margin-top: -3px;
+    border: 1px solid brown;
+    padding-bottom: 20px;
+    padding-right: 20px;
+}
+#hamburgerMenu #allLinks #boxes .box ul li a:hover { 
+    padding-left: 8px;
+}
+
+@media all and (max-width: 860px){
+    #productsListing .productRow .id { width: 20%; }
+    #productsListing .productRow .productName { width: 30%; }
+    #productsListing .productRow .price { width: 25%; }
+    #productsListing .productRow .model { width: 25%; }
+    #productsListing .productRow .description { display: none; }
+
+}
+@media all and (max-width: 700px){
+     #left { display: none; }
+     #right { width: 100%; }
+     #hamburgerMenu{
+        display: block;
+     }
+}
